@@ -1,0 +1,159 @@
+{% extends 'base-user.html' %}
+{% load static %}
+
+{% block content %}
+<section class="container py-5">
+
+  <!-- 🔮 Prediction Section -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-8">
+      <div class="text-center p-4 rounded shadow-sm bg-white">
+        <h3 class="mb-3">Mine Type Prediction</h3>
+
+        <!-- ❗ Display Error -->
+        {% if error %}
+          <div class="alert alert-danger text-start" role="alert">
+            {{ error }}
+          </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- Excel Upload -->
+          <div class="mb-3">
+            <label class="form-label">Upload Excel File (Optional)</label>
+            <input type="file" name="excel_file" accept=".xlsx" class="form-control">
+          </div>
+
+          <hr class="my-4">
+
+          <!-- Manual Input Fields -->
+          <h5 class="mb-3">Or Enter Details Manually</h5>
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">State/UT Name</label>
+              <input type="text" name="state_ut" class="form-control" placeholder="e.g., West Bengal">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mine Name</label>
+              <input type="text" name="mine_name" class="form-control" placeholder="e.g., Jhanjhara Project Colly">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Coal/Lignite Production</label>
+              <input type="number" step="0.01" name="production" class="form-control" placeholder="e.g., 3.5">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Coal Mine Owner Name</label>
+              <input type="text" name="owner_name" class="form-control" placeholder="e.g., ECL">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Coal/Lignite</label>
+              <input type="text" name="coal_type" class="form-control" placeholder="Coal or Lignite">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Govt Owned/Private</label>
+              <input type="text" name="ownership" class="form-control" placeholder="G or P">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Latitude</label>
+              <input type="number" step="0.0001" name="latitude" class="form-control" placeholder="e.g., 23.668">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Longitude</label>
+              <input type="number" step="0.0001" name="longitude" class="form-control" placeholder="e.g., 87.2963">
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-4">Predict</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% if result %}
+
+  <!-- 🏷 Predicted Result -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-6">
+      <div class="text-center p-4 rounded shadow-sm bg-light">
+        <h1 class="display-4 text-primary fw-bold">{{ result.predicted_type }}</h1>
+        <p class="text-muted fs-5">Predicted Type of Mine</p>
+        <h4 class="text-success mb-0">Full Form: {{ result.predicted_full_form }}</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📋 Mine Details -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-8">
+      <div class="p-4 rounded shadow-sm bg-white">
+        <h5 class="text-secondary mb-3">Mine Details</h5>
+        <table class="table table-bordered text-start">
+          <tbody>
+            {% for key, value in result.items %}
+              {% if key not in 'predicted_type predicted_full_form model_used accuracy accuracy_graph' %}
+              <tr>
+                <th style="width: 40%;">{{ key|title }}</th>
+                <td>{{ value }}</td>
+              </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📊 Accuracy Graph -->
+  {% if result.accuracy_graph %}
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-6 text-center">
+      <h5 class="text-secondary mb-2">Prediction Accuracy Graph</h5>
+      <img src="{{ result.accuracy_graph }}" alt="Accuracy Graph" class="img-fluid rounded shadow-sm">
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 🃏 Model & Accuracy Super Cards -->
+  <div class="row justify-content-center mb-5 g-4">
+
+    <!-- Model Used -->
+    <div class="col-md-5">
+      <div class="card text-center text-white shadow-lg" style="background: linear-gradient(135deg, #065549ff, #a8e9e3ff); border-radius: 20px; padding: 30px;">
+        <div class="mb-3">
+          <i class="bi bi-gear-fill fs-1"></i>
+        </div>
+        <h5 class="fw-bold">Model Used</h5>
+        <p class="fs-5">{{ result.model_used }}</p>
+        <p class="small opacity-75">The ML model used for prediction</p>
+      </div>
+    </div>
+
+    <!-- Accuracy -->
+    <div class="col-md-5">
+      <div class="card text-center text-white shadow-lg" style="background: linear-gradient(135deg, #065549ff, #a8e9e3ff); border-radius: 20px; padding: 30px;">
+        <div class="mb-3">
+          <i class="bi bi-speedometer2 fs-1"></i>
+        </div>
+        <h5 class="fw-bold">Accuracy</h5>
+        <p class="fs-5">{{ result.accuracy }}%</p>
+        <p class="small opacity-75">Prediction confidence of the model</p>
+      </div>
+    </div>
+
+  </div>
+
+  {% endif %}
+
+</section>
+{% endblock %}

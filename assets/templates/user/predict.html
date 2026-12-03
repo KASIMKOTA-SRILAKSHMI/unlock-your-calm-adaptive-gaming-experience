@@ -1,0 +1,119 @@
+{% extends 'base-user.html' %}
+
+{% block content %}
+  {% load static %}
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-header text-center bg-gradient" style="background: linear-gradient(135deg, #007bff, #6610f2); color: white;">
+            <h3 class="mb-0">Emotion Prediction</h3>
+          </div>
+
+          <div class="card-body p-4">
+            <!-- Show form only if no result -->
+            {% if not result %}
+              <div class="row">
+                <div class="col-6 text-center">
+                  <video autoplay loop muted playsinline class="img-fluid rounded-3 shadow-sm">
+                    <source src="https://cdnl.iconscout.com/lottie/premium/thumb/automated-emotion-detection-animated-icon-gif-download-12386217.mp4" type="video/mp4" />Your browser does not support the video tag.
+                  </video>
+                </div>
+
+                <form method="POST" class="mb-4 col-6">
+                  {% csrf_token %}
+                  <h4 class="mb-3" style="font-size: 24px; font-weight: 600; color: #333; text-align: center;">✨ Type something and discover the emotion.</h4>
+
+                  <p style="font-size: 15px; color: #444; line-height: 1.5; text-align: center; 
+          max-width: 600px; margin: 15px auto; background: #f8f9fa; 
+          padding: 12px 18px; border-left: 4px solid #007bff; 
+          border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                    🔍 Enter your text and our AI will instantly detect the emotion — whether it’s <em>joy</em>, <em>sadness</em>, <em>anger</em>, <em>fear</em>,
+                    <em>love</em>, or <em>surprise</em>.
+                  </p>
+
+                  <div class="form-group my-3 mt-5">
+                    <textarea name="text" class="form-control form-control-lg shadow-sm" rows="4" placeholder="Type...">{{ text }}</textarea>
+                  </div>
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-lg px-5" style="background: #007bff; color: white; border-radius: 30px;"><i class="bi bi-magic"></i> Predict Emotion</button>
+                  </div>
+                </form>
+              </div>
+            {% endif %}
+
+            <!-- Results Section -->
+            {% if result %}
+              <div class="row align-items-center">
+                <!-- Left Side (Results) -->
+                <div class="col-md-6">
+                  <div class="p-4 bg-light rounded-3 shadow-sm">
+                    <div class="text-center mb-4">
+                      <h4 class="fw-bold"><i class="bi bi-emoji-smile"></i> Predicted Emotion</h4>
+                      <span class="badge px-4 py-2 fs-5" style="background: linear-gradient(135deg, #28a745, #20c997);">{{ result.label|title }}</span>
+                      <p class="mt-2 text-muted">
+                        <i class="bi bi-bar-chart"></i>
+                        Confidence: <strong>{{ result.confidence|floatformat:2 }}</strong>
+                      </p>
+                    </div>
+
+                    <hr />
+
+                    <div class="mb-3">
+                      <h6 class="fw-bold"><i class="bi bi-search"></i> Input Analysis</h6>
+                      {% comment %} <p>
+                        <strong>Non-zero features:</strong> {{ result.non_zero_features }}
+                      </p> {% endcomment %}
+                      <p class="text-muted">
+                        <small><i class="bi bi-funnel"></i> Cleaned input: "{{ result.clean_text }}"</small>
+                      </p>
+                    </div>
+
+                    {% if result.top_input_words %}
+                      <div class="mb-3">
+                        <h6 class="fw-bold"><i class="bi bi-list-check"></i> Top Input Words</h6>
+                        <ul class="list-group list-group-flush">
+                          {% for w, count in result.top_input_words %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                              {{ w }}
+                              <span class="badge rounded-pill bg-primary">{{ count }}</span>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                    {% endif %}
+
+                    <div class="text-center mt-4">
+                      <a href="" class="btn btn-outline-secondary px-4"><i class="bi bi-arrow-repeat"></i> Try Again</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Side (Images) -->
+                <div class="col-md-6 text-center">
+                  {% if result.label == 'joy' %}
+                    <img src="{% static 'main/images/joy.jpg' %}" alt="Joy" class="img-fluid rounded-3 shadow-sm" />
+                  {% elif result.label == 'sadness' %}
+                    <img src="https://img.freepik.com/premium-vector/illustration-boy-experiencing-depression-sitting-alone-park-bench_207579-1871.jpg?uid=R216245104&ga=GA1.1.354237573.1758963441&semt=ais_hybrid&w=740&q=80" alt="Sadness" class="img-fluid rounded-3 shadow-sm" />
+                  {% elif result.label == 'anger' %}
+                    <img src="{% static 'main/images/anger.jpg' %}" alt="Anger" class="img-fluid rounded-3 shadow-sm" />
+                  {% elif result.label == 'fear' %}
+                    <img src="{% static 'main/images/fear.jpg' %}" alt="Fear" class="img-fluid rounded-3 shadow-sm" />
+                  {% elif result.label == 'love' %}
+                    <img src="{% static 'main/images/love.jpg' %}" alt="Love" class="img-fluid rounded-3 shadow-sm" />
+                  {% elif result.label == 'surprise' %}
+                    <img src="{% static 'main/images/surprise.jpg' %}" alt="Surprise" class="img-fluid rounded-3 shadow-sm" />
+                  {% else %}
+                    <img src="{% static 'images/unknown.png' %}" alt="Unknown" class="img-fluid rounded-3 shadow-sm" />
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br>
+  <br>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base-admin.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+:root {
+    --primary-dark: #0d6b68;
+    --primary-light: #145e54;
+    --form-bg: #e6f8f0; /* light green background */
+    --table-text: black;
+}
+
+body {
+    background-color: #f0f0f0; /* optional: page background */
+}
+
+.form-container {
+    max-width: 450px;
+    margin: 50px auto; /* centers the form */
+    padding: 20px;
+    background-color: var(--form-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+}
+
+input[type="file"] {
+    font-size: 0.8rem;
+    padding: 4px;
+}
+
+.btn-success {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-success:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+</style>
+
+<div class="form-container">
+    <h2>Upload Dataset</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-2">
+            <label for="dataset-upload" class="form-label">Select CSV file</label>
+            <input type="file" name="dataset-upload" id="dataset-upload" class="form-control" accept=".csv">
+        </div>
+        <button type="submit" class="btn btn-success">Upload</button>
+    </form>
+</div>
+
+{% endblock %}

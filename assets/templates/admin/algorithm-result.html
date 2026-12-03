@@ -1,0 +1,132 @@
+{% extends "base-admin.html" %}
+{% load static %}
+{% block title %}Algorithm Result{% endblock title %}
+{% block content %}
+
+<style>
+  :root {
+    --primary-dark: #0d6b68;
+    --primary-light: #e6f0ef;
+    --text-dark: #253238;
+    --text-white: #ffffff;
+  }
+
+  .page-content {
+    background: var(--primary-light);
+    padding: 15px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  .dashboard-container {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  h4.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Table Card */
+  .table-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    overflow-x: auto;
+  }
+
+  table.clean-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    min-width: 600px;
+    font-size: 0.8rem;
+  }
+
+  thead th {
+    background: var(--primary-dark);
+    color: var(--text-white);
+    padding: 8px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  tbody tr:hover {
+    background: #eaf8f6;
+  }
+
+  td {
+    padding: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    vertical-align: middle;
+  }
+
+  .highlight {
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+</style>
+
+<div class="page-content fade-in-up">
+  <div class="dashboard-container">
+    <h4 class="page-title">{{ name }} Result</h4>
+
+    <div class="table-card">
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>S.NO</th>
+            <th>Task</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Name of Algorithm</td>
+            <td class="highlight">{{ name }}</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Accuracy</td>
+            <td>{{ accuracy }}%</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Precision</td>
+            <td>{{ precision }}%</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Recall</td>
+            <td>{{ recall }}%</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>F1 Score</td>
+            <td>{{ f1 }}%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,398 @@
+{% extends 'base-user.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+/* Game images fixed height */
+.game-img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Game cards styling */
+.game-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
+
+.game-title {
+  font-weight: 700;
+  font-size: 18px;
+  color: #064d3b;
+}
+
+.fadein {
+  animation: fadeIn .6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+ .mini-card {
+  background: #e7f7f7; /* light teal shade */
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+  transition: 0.2s ease;
+}
+
+.mini-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.emotion-card {
+  background: linear-gradient(135deg, #10837fff, #149b97ff);
+  animation: floatCard 3s ease-in-out infinite alternate;
+  color: #333;
+}
+
+/* Quote animation */
+.emotion-quote {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+/* Button gradient + glow */
+/* Enhanced Button Gradient + Glow */
+.btn-gradient {
+  background: linear-gradient(45deg, #ffffff, #ffffff);
+  color: #1e8a6aff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 50px;
+  border-color: #e7f7f7;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(24, 158, 118, 0.5);
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(45deg, #5be2baff, #b0f5e0ff); /* reverse gradient on hover */
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(24, 158, 118, 0.8);
+}
+
+
+/* Floating card animation */
+@keyframes floatCard {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-15px); }
+}
+
+/* Quote fade-in animation */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<!-- ================= RESULT CARD SECTION ================= -->
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+          <!-- Predicted Emotion Display -->
+          <div class="text-center mb-4">
+            <h2 class="fw-bold">
+              Predicted Emotion:
+              {% if top_emotion == 'joy' %}
+                😄 "{{ top_emotion|title }}"
+              {% elif top_emotion == 'sadness' %}
+                😢 "{{ top_emotion|title }}"
+              {% elif top_emotion == 'anger' %}
+                😤 "{{ top_emotion|title }}"
+              {% elif top_emotion == 'fear' %}
+                😨 "{{ top_emotion|title }}"
+              {% elif top_emotion == 'love' %}
+                💖 "{{ top_emotion|title }}"
+              {% elif top_emotion == 'surprise' %}
+                😲 "{{ top_emotion|title }}"
+              {% else %}
+                🤔 "{{ top_emotion|title }}"
+              {% endif %}
+            </h2>
+          </div>
+
+          <!-- Quote -->
+         <div class="text-center mb-5">
+  <div class="emotion-card p-5 rounded-5 shadow-lg position-relative overflow-hidden">
+    <div class="quote-container">
+      <p class="emotion-quote" id="emotion-quote">
+        {% if top_emotion == 'joy' %}
+          "Happiness is contagious—spread it around!"
+        {% elif top_emotion == 'sadness' %}
+          "Every storm runs out of rain, hold on!"
+        {% elif top_emotion == 'anger' %}
+          "Anger is a short madness; take a deep breath."
+        {% elif top_emotion == 'fear' %}
+          "Fear is only temporary; courage lasts forever."
+        {% elif top_emotion == 'love' %}
+          "Love is the bridge between you and everything."
+        {% elif top_emotion == 'surprise' %}
+          "Life is full of surprises—embrace them!"
+        {% else %}
+          "Embrace your emotions, they guide you."
+        {% endif %}
+      </p>
+    </div>
+    <button id="play-game-btn" class="btn btn-lg btn-gradient btn-glow rounded-pill mt-4">
+      🎮 Play a Game
+    </button>
+  </div>
+</div>
+
+          <!-- Result Section -->
+          <div class="row align-items-center">
+            <!-- Left: Top Emotions -->
+            <div class="col-md-6">
+              <div class="p-4 bg-light rounded-3 shadow-sm">
+
+                <h4 class="text-center fw-bold mb-4">
+                  <i class="bi bi-emoji-smile"></i> Top Emotion Predictions
+                </h4>
+
+                <ul class="list-group">
+                  {% for emotion, prob in result %}
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span style="font-size: 18px;">{{ emotion|title }}</span>
+                    <span class="badge rounded-pill bg-primary px-3">{{ prob|floatformat:3 }}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+
+                <div class="text-center mt-4">
+                  <a href="{% url 'emotion_form' %}"
+                     class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-arrow-repeat"></i> Try Again
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right: Emotion Image -->
+            <div class="col-md-6 text-center">
+              {% with top=result.0.0 %}
+                {% if top == 'joy' %}
+                  <img src="{% static 'main/images/joy-1.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'sadness' %}
+                  <img src="{% static 'main/images/sad.png' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'anger' %}
+                  <img src="{% static 'main/images/angry-1.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'fear' %}
+                  <img src="{% static 'main/images/fear-1.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'love' %}
+                  <img src="{% static 'main/images/love-1.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'surprise' %}
+                  <img src="{% static 'main/images/surprise-1.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% else %}
+                  <img src="{% static 'main/images/unknown.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% endif %}
+              {% endwith %}
+            </div>
+          </div>
+
+        </div> <!-- END CARD BODY -->
+      </div> <!-- END CARD -->
+    </div>
+  </div>
+</div>
+<!-- Small Soft Cards Section -->
+<div class="row mt-4 mb-4 justify-content-center">
+
+  <!-- Model Used Card -->
+  <div class="col-md-3 col-6 mb-3">
+    <div class="mini-card text-center p-3">
+      <h6 class="text-muted mb-1">Model Used</h6>
+      <h5 class="fw-bold" style="color:#008b8b;">BiLSTM Model</h5>
+    </div>
+  </div>
+
+  <!-- Accuracy Card -->
+  <div class="col-md-3 col-6 mb-3">
+    <div class="mini-card text-center p-3">
+      <h6 class="text-muted mb-1">Accuracy</h6>
+      <h5 class="fw-bold" style="color:#008b8b;">
+        {{ accuracy }}%
+      </h5>
+    </div>
+  </div>
+
+</div>
+<div class="container mt-4 mb-5">
+  <div class="card shadow-sm p-4">
+    <h4 class="fw-bold mb-4">
+      <i class="bi bi-bar-chart"></i> Model Performance Chart
+    </h4>
+
+    <!-- Chart inside a padded container -->
+    <div style="width: 100%; height: 550px;">
+      <canvas id="metricChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GAME SECTION (SEPARATE AREA) ================= -->
+
+{% if suggestions %}
+<div id="game-section" class="container mt-5" style="display:none;">
+
+  {% if top_emotion == 'sadness' %}
+    <h3 class="text-center mb-4 text-primary fw-bold">😢 Oh no, feeling sad? Let’s lift your mood 💙</h3>
+  {% elif top_emotion == 'joy' %}
+    <h3 class="text-center mb-4 text-success fw-bold">😄 You're radiating joy! Let's play 🎉</h3>
+  {% elif top_emotion == 'anger' %}
+    <h3 class="text-center mb-4 text-danger fw-bold">😤 Angry? Try relaxing or smashing cookies 🔥</h3>
+  {% elif top_emotion == 'fear' %}
+    <h3 class="text-center mb-4 text-warning fw-bold">😨 Feeling uneasy? Relax here 🌙</h3>
+  {% elif top_emotion == 'love' %}
+    <h3 class="text-center mb-4 text-pink fw-bold">💖 Love is in the air ✨</h3>
+  {% elif top_emotion == 'surprise' %}
+    <h3 class="text-center mb-4 text-info fw-bold">😲 Surprise! Keep the excitement going 🎯</h3>
+  {% endif %}
+
+  <div class="row g-4 fadein mb-5">
+
+    {% for game in suggestions %}
+    <div class="col-md-4"> <!-- 3 CARDS PER ROW -->
+      <div class="game-card text-center p-3 shadow-sm" style="border-radius:15px;">
+
+        <!-- GAME IMAGE -->
+        <img src="{{ game.image }}" class="game-img mb-3 shadow-sm"
+             style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
+
+        <!-- GAME TITLE -->
+        <div class="game-title mb-2 fw-bold" style="font-size:18px;">
+            {{ game.title }}
+        </div>
+
+        <!-- PLAY BUTTON OR EMBED -->
+        {% if game.type == 'embed' %}
+          <iframe src="{{ game.url }}" width="100%" height="260"
+            style="border:none; border-radius:12px;"></iframe>
+        {% else %}
+          <a href="{{ game.url }}" target="_blank"
+             class="btn btn-warning fw-bold px-4 py-2 rounded-pill">
+             🚀 Play Now
+          </a>
+        {% endif %}
+
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+{% endif %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Make quote appear letter by letter
+  const quoteEl = document.getElementById('emotion-quote');
+  const text = quoteEl.textContent;
+  quoteEl.textContent = '';
+  let i = 0;
+  const interval = setInterval(() => {
+    quoteEl.textContent += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, 50);
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById("metricChart");
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: ["Accuracy", "Precision", "Recall", "F1 Score"],
+        datasets: [
+            {
+                label: "Scores (%)",
+                data: [{{ accuracy }}, {{ precision }}, {{ recall }}, {{ f1_score }}],
+                backgroundColor: [
+                    "rgba(0, 139, 139, 0.8)",
+                    "rgba(100, 149, 237, 0.8)",
+                    "rgba(60, 179, 113, 0.8)",
+                    "rgba(218, 112, 214, 0.8)"
+                ],
+                borderColor: "rgba(0,0,0,0.3)",
+                borderWidth: 1,
+                borderRadius: 12,
+                maxBarThickness: 110
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                backgroundColor: "#000",
+                titleColor: "#fff",
+                bodyColor: "#fff",
+                padding: 10,
+                titleFont: { size: 14 },
+                bodyFont: { size: 14 }
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    stepSize: 10,
+                    font: { size: 14 },
+                    color: "#000"
+                },
+                grid: {
+                    color: "rgba(0,0,0,0.15)",
+                    lineWidth: 1
+                }
+            },
+            x: {
+                ticks: {
+                    font: { size: 14 },
+                    color: "#000"
+                },
+                grid: { display: false }
+            }
+        }
+    }
+});
+</script>
+
+
+<script>
+document.getElementById('play-game-btn').addEventListener('click', function() {
+    var gameSection = document.getElementById('game-section');
+    gameSection.style.display = 'block';
+    gameSection.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+{% endblock %}

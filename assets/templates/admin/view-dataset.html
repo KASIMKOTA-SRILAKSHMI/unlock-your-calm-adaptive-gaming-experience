@@ -1,0 +1,232 @@
+{% extends "base-admin.html" %}
+{% load static %}
+{% block title %}View Dataset{% endblock title %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+:root {
+    --primary-dark: #0d6b68;
+    --primary-light: #e6f0ef;
+    --text-dark: #253238;
+    --text-white: #ffffff;
+}
+
+.page-content {
+    background: var(--primary-light);
+    padding: 20px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.dashboard-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h4.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.table-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+table.clean-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    min-width: 800px;
+    font-size: 0.75rem;
+}
+
+thead th {
+    background: var(--primary-dark);
+    color: var(--text-white);
+    padding: 8px 6px;
+    text-align: center;
+    font-weight: 600;
+}
+
+tbody tr {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+tbody tr:hover {
+    background: #eaf8f6;
+}
+
+td {
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-dark);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: #0b5553;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 6px;
+}
+
+.pagination-container a,
+.pagination-container span {
+    padding: 6px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--primary-dark);
+    font-size: 0.75rem;
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.pagination-container a:hover {
+    background: var(--primary-dark);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.pagination-container .active {
+    background: linear-gradient(135deg, #0d6b68, #156247);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.pagination-container .disabled {
+    color: #b0bec5;
+    border-color: #b0bec5;
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px){
+    .dashboard-container { padding: 0 10px; }
+    table.clean-table { min-width: 600px; }
+}
+</style>
+
+<div class="page-content fade-in-up">
+  <div class="dashboard-container">
+
+    <h4 class="page-title">View Dataset</h4>
+
+    <div class="table-card">
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>S. No</th>
+            <th>Dataset</th>
+            <th>File Size</th>
+            <th>Date & Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for dataset in datasets %}
+<tr>
+    <td>{{ forloop.counter }}</td>
+
+    <td>{{ dataset.dataset.name }}</td>
+    <td>{{ dataset.human_size }}</td>
+    <td>{{ dataset.uploaded_at|date:"d M Y, H:i" }}</td>
+    <td>
+       <a href="{% url 'admin_view_result' dataset.id %}" class="icon-btn" title="View Dataset">
+    <i class="bi bi-eye-fill"></i>
+</a>
+<button type="button" onclick="confirmDelete('{% url 'delete_dataset' dataset.id %}')" class="icon-btn" title="Delete Dataset">
+    <i class="bi bi-trash"></i>
+</button>
+
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5" style="text-align:center;">No datasets found.</td>
+</tr>
+{% endfor %}
+
+        </tbody>
+      </table>
+
+      <div class="pagination-container">
+        {% if datasets.has_previous %}
+          <a href="?page=1">« First</a>
+          <a href="?page={{ datasets.previous_page_number }}">‹ Prev</a>
+        {% else %}
+          <span class="disabled">« First</span>
+          <span class="disabled">‹ Prev</span>
+        {% endif %}
+
+        {% for num in datasets.paginator.page_range %}
+          {% if datasets.number == num %}
+            <span class="active">{{ num }}</span>
+          {% elif num > datasets.number|add:'-3' and num < datasets.number|add:'3' %}
+            <a href="?page={{ num }}">{{ num }}</a>
+          {% endif %}
+        {% endfor %}
+
+        {% if datasets.has_next %}
+          <a href="?page={{ datasets.next_page_number }}">Next ›</a>
+          <a href="?page={{ datasets.paginator.num_pages }}">Last »</a>
+        {% else %}
+          <span class="disabled">Next ›</span>
+          <span class="disabled">Last »</span>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'main/js/sweetalert2.min.js' %}"></script>
+<script>
+function confirmDelete(url) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "This dataset will be deleted permanently!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#0d6b68',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    })
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock content %}

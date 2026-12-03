@@ -1,0 +1,89 @@
+{% extends "base-admin.html" %}
+{% load static %}
+
+{% block title %}{{ card.title }}{% endblock title %}
+{% block content %}
+
+<style>
+  :root {
+    --primary-dark: #0d6b68;
+    --primary-light: #e6f0ef;
+    --text-dark: #253238;
+    --text-white: #ffffff;
+  }
+
+  .page-content {
+    background: var(--primary-light);
+    padding: 20px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  .dashboard-container {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  /* Card Style */
+  .card-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+  }
+
+  .card-box h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .card-box p {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  /* Graph Image */
+  .plot-img {
+    width: 100%;
+    max-width: 650px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Error Message */
+  .error-box {
+    background: #ffe6e6;
+    color: #cc0000;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+</style>
+
+<div class="page-content fade-in-up">
+  <div class="dashboard-container">
+    <div class="card-box">
+      <h4>{{ card.title }}</h4>
+      <p>{{ card.description }}</p>
+
+      {% if graphic %}
+        <img src="data:image/png;base64,{{ graphic }}" alt="Target Column Distribution" class="plot-img">
+      {% else %}
+        <div class="error-box">Failed to load graph.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

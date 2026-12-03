@@ -1,0 +1,144 @@
+{% extends "base-admin.html" %}
+{% load static %}
+{% block title %}Pending Users{% endblock title %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+  :root {
+    --primary-dark: #0d6b68;
+    --primary-light: #e6f0ef;
+    --text-white: #ffffff;
+    --text-dark: #253238;
+    --table-header-bg: #f7faf9;
+    --table-header-color: #0d6b68;
+  }
+
+  .page-content { padding: 20px 0; background: var(--primary-light); }
+  .dashboard-container { max-width: 850px; margin: 0 auto; font-family: 'Segoe UI', Arial, sans-serif; }
+
+  /* Table */
+  .table-card {
+    background: #fff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    padding: 15px 12px; max-height: 400px; overflow-y: auto; overflow-x: auto;
+  }
+  .table-title { text-align: center; margin-bottom: 12px; }
+  .table-title h4 { margin: 0; color: var(--primary-dark); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  table.clean-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; min-width: 700px; font-size: 0.8rem; }
+  thead th { position: sticky; top: 0; background: var(--table-header-bg); color: var(--table-header-color); padding: 6px 8px; font-size: 0.75rem; font-weight: 700; text-align: center; z-index: 2; }
+  tbody tr { background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  tbody tr:hover { background: #eaf8f6; }
+  td { padding: 6px 8px; font-size: 0.75rem; color: var(--text-dark); text-align: center; }
+
+  /* Profile Image */
+  .user-img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-dark); }
+
+  /* Buttons */
+  .icon-btn { width: 30px; height: 30px; border-radius: 50%; border: none; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; cursor: pointer; transition: 0.3s ease; color: white; margin: 0 2px; }
+  .accept-btn { background-color: #0d6b68; } .accept-btn:hover { background-color: #0a4e4c; }
+  .reject-btn { background-color: #b91c1c; } .reject-btn:hover { background-color: #7f1d1d; }
+  .delete-btn { background-color: #000; } .delete-btn:hover { background-color: #333; }
+
+  /* Pagination */
+  .pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 15px; gap: 6px; list-style: none; }
+  .pagination .page-item .page-link { color: var(--primary-dark); background-color: #fff; border-radius: 50px; padding: 0.5rem 0.9rem; border: 1px solid var(--primary-dark); font-weight: 500; min-width: 45px; text-align: center; transition: all 0.3s ease; }
+  .pagination .page-item .page-link:hover { background-color: var(--primary-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+  .pagination .page-item.active .page-link { background: linear-gradient(135deg, var(--primary-dark), #156247); color: #fff; border: 1px solid #156247; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+  .pagination .page-item.disabled .page-link { color: #b0bec5; border-color: #e0e0e0; background-color: #f5f5f5; cursor: not-allowed; }
+</style>
+
+<div class="page-content fade-in-up">
+  <div class="dashboard-container">
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-title">
+        <h4>Pending Users</h4>
+      </div>
+
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Profile</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Age</th>
+            <th>OTP</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in users %}
+          <tr>
+            <td>{{ i.user_id }}</td>
+            <td>
+              {% if i.user_image %}
+                <img src="media/{{ i.user_image }}" alt="profile" class="user-img">
+              {% else %}
+                <span class="profile-initial">{{ i.user_name|slice:":1"|upper }}</span>
+              {% endif %}
+            </td>
+            <td>{{ i.user_name }}</td>
+            <td>{{ i.user_email }}</td>
+            <td>{{ i.user_contact }}</td>
+            <td>{{ i.user_age }}</td>
+            <td>{{ i.Otp_Status }}</td>
+            <td>{{ i.User_Status }}</td>
+            <td>
+              <a href="{% url 'accept_user' i.user_id %}" title="Accept">
+                <button class="icon-btn accept-btn"><i class="fa-solid fa-check"></i></button>
+              </a>
+              <a href="{% url 'reject' i.user_id %}" title="Reject">
+                <button class="icon-btn reject-btn"><i class="fa-solid fa-xmark"></i></button>
+              </a>
+              <a href="{% url 'delete_user' i.user_id %}" title="Delete">
+                <button class="icon-btn delete-btn"><i class="fa-solid fa-trash"></i></button>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="9" style="text-align:center;padding:12px;color:#5b6b6a;">
+              No pending users found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      <nav aria-label="Page navigation">
+        <ul class="pagination">
+          {% if users.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ users.previous_page_number }}"><i class="fa fa-chevron-left"></i> Prev</a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link"><i class="fa fa-chevron-left"></i> Prev</span></li>
+          {% endif %}
+
+          {% for num in users.paginator.page_range %}
+            {% if users.number == num %}
+              <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+              <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+          {% endfor %}
+
+          {% if users.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ users.next_page_number }}">Next <i class="fa fa-chevron-right"></i></a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">Next <i class="fa fa-chevron-right"></i></span></li>
+          {% endif %}
+        </ul>
+      </nav>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock content %}

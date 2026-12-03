@@ -1,0 +1,109 @@
+{% extends "base-admin.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-content fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="ibox text-center" style="padding: 15px;">
+                <h2 class="mb-3" style="font-size: 20px;">Comparison Graph</h2>
+                <div class="graph-col">
+                    <div style="border-radius: 10px; height: 520px; width: 100%;">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('comparisonChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
+                'Logistic Regression',
+                'Decision Tree',
+                'Random Forest',
+                'XGBoost',
+                'Neural Network',
+                'BiLSTM'  // Added
+            ],
+            datasets: [{
+                label: 'Accuracy (%)',
+                data: [
+                    {{ lr_accuracy|default:0 }},
+                    {{ dt_accuracy|default:0 }},
+                    {{ rf_accuracy|default:0 }},
+                    {{ xgb_accuracy|default:0 }},
+                    {{ nn_accuracy|default:0 }},
+                    {{ bilstm_accuracy|default:0 }}  // Added
+                ],
+                backgroundColor: [
+                    'rgba(33, 174, 22, 0.5)',
+                    'rgba(255, 159, 64, 0.5)',
+                    'rgba(54, 162, 235, 0.5)',
+                    'rgba(75, 192, 192, 0.5)',
+                    'rgba(201, 203, 207, 0.5)',
+                    'rgba(153, 102, 255, 0.5)'  // BiLSTM color
+                ],
+                borderColor: [
+                    'rgba(33, 174, 22, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(201, 203, 207, 1)',
+                    'rgba(153, 102, 255, 1)'  // BiLSTM border
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: 10 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    min: 0,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Accuracy (%)',
+                        color: '#000',
+                        font: { size: 12 }
+                    },
+                    ticks: { color: '#000', font: { size: 10 } }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Models',
+                        color: '#000',
+                        font: { size: 12 }
+                    },
+                    ticks: { color: '#000', font: { size: 10 } }
+                }
+            },
+            plugins: {
+                legend: { labels: { color: '#333', font: { size: 12 } } },
+                tooltip: {
+                    bodyFont: { size: 10 },
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label + ': ' + context.raw + '%';
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock content %}

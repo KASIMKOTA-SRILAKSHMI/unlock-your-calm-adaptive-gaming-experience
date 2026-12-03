@@ -1,0 +1,280 @@
+{% extends "base-admin.html" %}
+{% load static %}
+{% block title %}All Users{% endblock title %}
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+  :root {
+    --primary-dark: #0d6b68;
+    --primary-light: #eef6f5;
+    --text-dark: #253238;
+    --text-white: #ffffff;
+  }
+
+  .page-content {
+    background: var(--primary-light);
+    padding: 25px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  .dashboard-container {
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+
+  h4.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    letter-spacing: 0.8px;
+  }
+
+  /* Table Card */
+  .table-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    overflow-x: auto;
+  }
+
+  table.clean-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    min-width: 800px;
+  }
+
+  thead th {
+    background: var(--primary-dark);
+    color: white;
+    padding: 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tbody tr {
+    background: #fff;
+    border-radius: 8px;
+    transition: background 0.25s ease;
+  }
+
+  tbody tr:hover {
+    background: #e8f5f4;
+  }
+
+  td {
+    padding: 8px 10px;
+    text-align: center;
+    color: var(--text-dark);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* Profile Image */
+  .user-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-dark);
+  }
+
+  /* Icon Buttons */
+  .icon-btn {
+    background: none;
+    border: none;
+    color: var(--primary-dark);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .icon-btn:hover {
+    color: #084a3f;
+  }
+
+  /* Status Badge */
+  .status-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .status-accepted { background: #0d6b68; }
+  .status-rejected { background: #ff4b2b; }
+  .status-pending { background: #777; }
+
+  /* Pagination */
+  .pagination {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 8px;
+    padding-left: 0;
+  }
+
+  .page-item .page-link {
+    color: var(--primary-dark);
+    border-radius: 25px;
+    padding: 6px 14px;
+    border: 1px solid var(--primary-dark);
+    background: #fff;
+    transition: 0.3s ease;
+    font-weight: 500;
+  }
+
+  .page-item .page-link:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-1.5px);
+  }
+
+  .page-item.active .page-link {
+    background: var(--primary-dark);
+    color: white;
+    border-color: var(--primary-dark);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+
+  .page-item.disabled .page-link {
+    background: #f1f1f1;
+    color: #9ea8a6;
+    cursor: not-allowed;
+  }
+.status-active {
+  background: linear-gradient(135deg, #0a8759, #0d6b68);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.status-pending {
+    background: linear-gradient(135deg, #e5b80b, #f3d567);
+    color: #4a3c00;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+</style>
+
+
+<div class="page-content fade-in-up">
+  <div class="dashboard-container">
+    <h4 class="page-title">All Users</h4>
+
+    <div class="table-card">
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Profile</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Age</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in allu %}
+          <tr>
+            <td>{{ i.user_id }}</td>
+            <td>
+              {% if i.user_image %}
+                <img src="{{ i.user_image.url }}" alt="{{ i.user_name }}" class="user-img">
+              {% else %}
+                <span class="user-img d-flex align-items-center justify-content-center" style="background: #0d6b68; color:#fff; font-size:0.65rem;">
+                  {{ i.user_name|slice:":1"|upper }}
+                </span>
+              {% endif %}
+            </td>
+            <td>{{ i.user_name }}</td>
+            <td>{{ i.user_email }}</td>
+            <td>{{ i.user_contact }}</td>
+            <td>{{ i.user_age }}</td>
+            <td>
+  {% if i.User_Status|lower == "accepted" %}
+      <span class="status-badge status-accepted">accepted</span>
+
+  {% elif i.User_Status|lower == "pending" %}
+      <span class="status-badge status-pending">pending</span>
+
+  {% elif i.User_Status|lower == "active" %}
+      <span class="status-badge status-active">active</span>
+
+  {% else %}
+      <span class="status-badge status-pending">{{ i.User_Status }}</span>
+  {% endif %}
+</td>
+
+            <td>
+              <a href="{% url 'change_status' i.user_id %}" title="Change Status">
+                <button class="icon-btn"><i class="bi bi-toggle-on"></i></button>
+              </a>
+              <a href="{% url 'delete_user' i.user_id %}" title="Delete">
+                <button class="icon-btn"><i class="bi bi-trash"></i></button>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" style="text-align:center; color:#5b6b6a; padding:10px;">
+              No users found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      <nav aria-label="Page navigation">
+        <ul class="pagination">
+          {% if allu.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ allu.previous_page_number }}">
+                <i class="bi bi-arrow-left"></i> Previous
+              </a>
+            </li>
+          {% else %}
+            <li class="page-item disabled">
+              <span class="page-link"><i class="bi bi-arrow-left"></i> Previous</span>
+            </li>
+          {% endif %}
+
+          {% for num in allu.paginator.page_range %}
+            {% if allu.number == num %}
+              <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% elif num > allu.number|add:'-3' and num < allu.number|add:'3' %}
+              <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+          {% endfor %}
+
+          {% if allu.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ allu.next_page_number }}">
+                Next <i class="bi bi-arrow-right"></i>
+              </a>
+            </li>
+          {% else %}
+            <li class="page-item disabled">
+              <span class="page-link">Next <i class="bi bi-arrow-right"></i></span>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+{% endblock content %}

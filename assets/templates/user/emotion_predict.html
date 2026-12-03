@@ -1,0 +1,194 @@
+{% extends 'base-user.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-center" style="background: linear-gradient(135deg, #06372dff, #0a815dff); color: white;">
+          <h3 class="mb-0">Emotion Prediction</h3>
+        </div>
+
+        <div class="card-body p-4">
+
+          <!-- FORM -->
+          {% if not result %}
+          <div class="row">
+            <div class="col-6 text-center">
+              <video autoplay loop muted playsinline class="img-fluid rounded-3 shadow-sm">
+                <source src="https://cdnl.iconscout.com/lottie/premium/thumb/automated-emotion-detection-animated-icon-gif-download-12386217.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <form method="POST" class="col-6">
+              {% csrf_token %}
+              <h4 class="text-center fw-bold mb-3">✨ Type something to detect emotion</h4>
+
+              <p class="info-box">
+                🔍 Enter your text and our AI will detect emotions like <em>joy</em>, <em>sadness</em>, <em>anger</em>, <em>love</em>, <em>fear</em>, or <em>surprise</em>.
+              </p>
+
+              <textarea name="user_text" class="form-control form-control-lg shadow-sm" rows="4" placeholder="Type here..."></textarea>
+              <div class="text-center mt-3">
+                <button type="submit" class="btn btn-lg px-5" style="background: #024e3eff; color: white; border-radius: 30px;">
+                  <i class="bi bi-stars"></i> Predict Emotion
+                </button>
+              </div>
+            </form>
+          </div>
+          {% endif %}
+
+          <!-- RESULT -->
+          {% if result %}
+          <div class="row align-items-center">
+
+            <!-- Left: Chart / List -->
+            <div class="col-md-6">
+              <div class="p-4 bg-light rounded-3 shadow-sm">
+
+                <h4 class="text-center fw-bold mb-4"><i class="bi bi-emoji-smile"></i> Top Emotion Predictions</h4>
+
+                <ul class="list-group">
+                  {% for emotion, prob in result %}
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span style="font-size: 18px;">{{ emotion|title }}</span>
+                    <span class="badge rounded-pill bg-primary px-3">{{ prob|floatformat:3 }}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+
+                <div class="text-center mt-4">
+                  <a href="" class="btn btn-outline-secondary px-4"><i class="bi bi-arrow-repeat"></i> Try Again</a>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right: Emotion Image Based on Top Emotion -->
+            <div class="col-md-6 text-center">
+              {% with top=result.0.0 %}
+                {% if top == 'joy' %}
+                  <img src="{% static 'main/images/joy.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'sadness' %}
+                  <img src="https://img.freepik.com/premium-vector/illustration-boy-experiencing-depression-sitting-alone-park-bench_207579-1871.jpg" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'anger' %}
+                  <img src="{% static 'main/images/angry.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'fear' %}
+                  <img src="{% static 'main/images/fear.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'love' %}
+                  <img src="{% static 'main/images/love.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% elif top == 'surprise' %}
+                  <img src="{% static 'main/images/surprise.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% else %}
+                  <img src="{% static 'main/images/unknown.jpg' %}" class="img-fluid rounded-3 shadow-sm">
+                {% endif %}
+              {% endwith %}
+            </div>
+
+          </div>
+          {% endif %}
+        {% if suggestions %}
+<hr class="my-5">
+
+{% if top_emotion == 'sadness' %}
+  <h3 class="text-center mb-4 text-primary fw-bold">😢 Oh no, feeling sad? Let’s lift your mood with some calm activities 💙</h3>
+{% elif top_emotion == 'joy' %}
+  <h3 class="text-center mb-4 text-success fw-bold">😄 You’re radiating joy! Keep that energy flowing with these fun games 🎉</h3>
+{% elif top_emotion == 'anger' %}
+  <h3 class="text-center mb-4 text-danger fw-bold">😤 Angry vibes? Smash some cookies or play something relaxing 🔥</h3>
+{% elif top_emotion == 'fear' %}
+  <h3 class="text-center mb-4 text-warning fw-bold">😨 Feeling uneasy? Take a deep breath and relax here 🌙</h3>
+{% elif top_emotion == 'love' %}
+  <h3 class="text-center mb-4 text-pink fw-bold">💖 Love is in the air! Let’s enjoy something heartfelt and calm ✨</h3>
+{% elif top_emotion == 'surprise' %}
+  <h3 class="text-center mb-4 text-info fw-bold">😲 Surprised? Let’s keep the excitement going with these games 🎯</h3>
+{% endif %}
+
+<div class="row g-4 fadein">
+  {% for label, link, mode in suggestions %}
+  <div class="col-md-6">
+    <div class="game-card text-center">
+      <!-- Replace image per emotion -->
+      {% if top_emotion == 'sadness' %}
+        <img src="{% static 'main/images/game_relax.jpg' %}" class="img-fluid rounded-3 mb-3 shadow-sm">
+      {% elif top_emotion == 'joy' %}
+        <img src="{% static 'main/images/cookie.jpg' %}" class="img-fluid rounded-3 mb-3 shadow-sm">
+      {% elif top_emotion == 'anger' %}
+        <img src="{% static 'main/images/game_cookie.jpg' %}" class="img-fluid rounded-3 mb-3 shadow-sm">
+      {% elif top_emotion == 'fear' %}
+        <img src="{% static 'main/images/game_breathe.jpg' %}" class="img-fluid rounded-3 mb-3 shadow-sm">
+      {% elif top_emotion == 'love' %}
+        <img src="{% static 'main/images/game_love.jpg' %}" class="img-fluid rounded-3 mb-3 shadow-sm">
+      {% elif top_emotion == 'surprise' %}
+        <img src="{% static 'main/images/game_surprise.jpg' %}" class="img-fluid rounded-3 mb-3 shadow-sm">
+      {% endif %}
+
+      <div class="game-title mb-2">{{ label }}</div>
+
+      {% if mode == 'embed' %}
+        <iframe src="{{ link }}" width="100%" height="260" style="border:none; border-radius:12px;"></iframe>
+      {% else %}
+        <a href="{{ link }}" target="_blank" class="btn btn-warning fw-bold px-4 py-2 rounded-pill">🚀 Play Now</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .info-box {
+    font-size: 15px;
+    color: #444;
+    background: #f8f9fa;v
+    padding: 12px 18px;
+    border-left: 4px solid #085540ff;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  /* Playful Suggestion Cards */
+  .suggest-box-title {
+    font-weight: 700;
+    color: #024e3e;
+  }
+
+  .game-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  }
+
+  .game-title {
+    font-weight: 700;
+    font-size: 18px;
+    color: #064d3b;
+  }
+
+  .fadein {
+    animation: fadeIn .6s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+</style>
+
+{% endblock %}

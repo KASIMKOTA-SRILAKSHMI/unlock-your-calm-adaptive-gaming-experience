@@ -1,0 +1,49 @@
+{% extends "base-user.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h3 class="text-center fw-bold mb-4">
+      🎤 Speech & Text Emotion Recognition
+    </h3>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label class="fw-semibold">Enter Text or Speak:</label>
+      <textarea name="user_text" class="form-control" rows="4" placeholder="Type or speak..."></textarea>
+
+      <div class="text-center mt-3">
+        <button type="button" class="btn btn-warning" onclick="startRecording()">
+          🎙 Speak
+        </button>
+
+        <button class="btn btn-primary px-4">
+          🔍 Analyze
+        </button>
+      </div>
+    </form>
+
+    {% if result %}
+      <hr class="my-4">
+
+      <h4 class="fw-bold text-center">Result</h4>
+
+      <p><strong>Detected Emotion:</strong> {{ result.emotion }}</p>
+      <p><strong>Rumination Score:</strong> {{ result.rumination_score }}</p>
+      <p><strong>Theme:</strong> {{ result.theme }}</p>
+      <p><strong>Pattern:</strong> {{ result.pattern }}</p>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+function startRecording() {
+    navigator.mediaDevices.getUserMedia({ audio: true });
+    alert("🎤 Voice support ready — recording will be handled in next step.");
+}
+</script>
+
+{% endblock %}

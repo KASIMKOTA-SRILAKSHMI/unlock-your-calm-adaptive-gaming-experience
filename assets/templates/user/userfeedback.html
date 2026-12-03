@@ -1,0 +1,173 @@
+{% extends "base-user.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="container-fluid hero-header"
+     style="background: url('{% static 'main/images/hero1.jpg' %}') center center/cover no-repeat; 
+            position: relative; padding: 60px 0;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-10"><br><br>
+                <h1 class="display-4 fw-bold text-dark mb-3 mt-5 animated slideInDown">
+                    User Feedback
+                </h1>
+                <p class="fs-5 fw-semibold text-dark animated fadeInUp">
+                    "Share your thoughts and help us improve the Emotion Detection platform"
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Section -->
+<section style="background-color: #e6f0ef; padding: 80px 0;">
+  <div class="container">
+    <div class="feedback-card shadow-lg">
+      <div class="row align-items-center g-0">
+
+        <!-- Left Image -->
+        <div class="col-lg-5 text-center p-5 bg-light">
+          <img src="{% static 'user/images/feedback1.png' %}" 
+               alt="Feedback Illustration" 
+               class="img-fluid feedback-illustration">
+        </div>
+
+        <!-- Right Feedback Form -->
+        <div class="col-lg-7 p-5 text-white">
+          <h2 class="fw-bold mb-4">💬 Share Your Feedback</h2>
+
+          <form method="POST" action="{% url 'userfeedback' %}">
+            {% csrf_token %}
+
+            <!-- Star Rating -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Your Rating</label>
+              <div class="feedback-stars mb-3" role="radiogroup" aria-label="Rating">
+                <i class="fa fa-star" data-value="1" role="radio" aria-checked="false" tabindex="0"></i>
+                <i class="fa fa-star" data-value="2" role="radio" aria-checked="false" tabindex="0"></i>
+                <i class="fa fa-star" data-value="3" role="radio" aria-checked="false" tabindex="0"></i>
+                <i class="fa fa-star" data-value="4" role="radio" aria-checked="false" tabindex="0"></i>
+                <i class="fa fa-star" data-value="5" role="radio" aria-checked="false" tabindex="0"></i>
+              </div>
+              <!-- hidden rating value (will be filled by JS) -->
+              <input type="hidden" name="rating" id="ratingValue">
+            </div>
+
+            <!-- Feedback Message -->
+            <!-- NOTE: name must be "review" because your view uses request.POST.get("review") -->
+            <div class="mb-4">
+              <textarea name="review" rows="4"
+                        class="form-control form-control-lg rounded-3 shadow-sm"
+                        placeholder="Write your feedback here..." required></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" 
+                    class="btn btn-lg px-5 rounded-pill text-white feedback-btn">
+              🚀 Submit Feedback
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Styles (kept as you had) -->
+<style>
+  .feedback-card {
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d6b68, #16a5a0ff);
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+  .feedback-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  }
+  .feedback-illustration {
+    max-width: 300px;
+    filter: drop-shadow(0px 8px 20px rgba(0,0,0,0.25));
+    transition: transform 0.3s ease;
+  }
+  .feedback-illustration:hover { transform: scale(1.05); }
+  .feedback-stars i {
+    font-size: 2rem;
+    color: #d1d1d1;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: color 0.3s ease, transform 0.2s;
+  }
+  .feedback-stars i:hover,
+  .feedback-stars i.active {
+    color: #ffc107;
+    transform: scale(1.2);
+  }
+  .feedback-btn {
+    background: white;
+    color: #0d6b68 !important;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 12px 35px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+  }
+  .feedback-btn:hover {
+    background: #b0eae3ff;
+    color: #0a4a45 !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    transform: translateY(-2px);
+  }
+  textarea { border: 2px solid #f8f9fa; resize: none; }
+  textarea:focus { border-color: white !important; box-shadow: 0 0 10px rgba(255,193,7,0.4) !important; }
+</style>
+
+<!-- Star Rating Script (INSIDE the content block, so it gets rendered) -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const stars = document.querySelectorAll(".feedback-stars i");
+    const ratingInput = document.getElementById("ratingValue");
+
+    function setRating(val) {
+      ratingInput.value = val;
+      stars.forEach((s, idx) => {
+        if (idx < val) {
+          s.classList.add("active");
+          s.setAttribute("aria-checked", "true");
+        } else {
+          s.classList.remove("active");
+          s.setAttribute("aria-checked", "false");
+        }
+      });
+    }
+
+    stars.forEach((star, index) => {
+      // click behavior
+      star.addEventListener("click", () => setRating(index + 1));
+
+      // keyboard accessibility (Enter / Space)
+      star.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setRating(index + 1);
+        }
+        // left/right arrows to navigate
+        if (e.key === "ArrowLeft" && index > 0) {
+          stars[index - 1].focus();
+        }
+        if (e.key === "ArrowRight" && index < stars.length - 1) {
+          stars[index + 1].focus();
+        }
+      });
+    });
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

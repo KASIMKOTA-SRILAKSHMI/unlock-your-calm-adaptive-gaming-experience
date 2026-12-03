@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+.container1-user {
+    margin: 100px auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 950px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 30px;
+}
+.container1-user:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+.image-box {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: #f9f9ff;
+}
+.image-box img {
+    width: 100%;
+    max-width: 450px;
+    height: 70%;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+   
+}
+.image-box img:hover {
+    transform: scale(1.05);
+}
+.form-box {
+    width: 55%;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+.form-box h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #04798bff;
+    font-weight: 600;
+}
+form {
+    width: 100%;
+    max-width: 420px;
+}
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+.form-row .input-box {
+    flex: 1;
+}
+.input-box {
+    position: relative;
+    margin-bottom: 18px;
+}
+.input-box input {
+    width: 100%;
+    padding: 13px 45px 13px 15px;
+    border: 1px solid #ccc;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+.input-box input:focus {
+    outline: none;
+    border-color: #0d6efd;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+.input-box i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #6c757d;
+}
+.upload-box {
+    margin: 15px 0;
+    text-align: center;
+}
+.upload-box label {
+    display: block;
+    padding: 12px;
+    border: 2px dashed #aaa;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #f9f9f9;
+    transition: all 0.3s ease;
+}
+.upload-box label:hover {
+    background: #eaf4ff;
+    border-color: #3a86ff;
+}
+.upload-box i {
+    margin-right: 6px;
+    font-size: 18px;
+    color: #555;
+}
+.upload-box input[type="file"] {
+    display: none;
+}
+.btn-user {
+    width: 100%;
+    padding: 12px;
+    background: #04798bff;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-user:hover {
+    background: white;
+    transform: translateY(-1px);
+    color: #075053ff;
+    border: 1px solid #04798bff;
+}
+.form-box p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+.form-box p a {
+    color: #04798bff;
+    font-weight: 500;
+    text-decoration: none;
+}
+.form-box p a:hover {
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    .container1-user {
+        flex-direction: column;
+        width: 90%;
+    }
+    .form-box,
+    .image-box {
+        width: 100%;
+        padding: 30px;
+    }
+    .form-box h2 {
+        font-size: 26px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .image-box img {
+        max-width: 250px;
+    }
+}
+</style>
+
+<!-- Hero Section (smaller height) -->
+<div class="container-fluid hero-header"
+     style="background: url('{% static 'main/images/hero1.jpg' %}') center center/cover no-repeat; 
+            position: relative; padding: 60px 0;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-10"><br><br>
+                <h1 class="display-4 fw-bold text-dark mb-3 animated slideInDown">
+                    Signup
+                </h1>
+                <p class="fs-5 fw-semibold text-dark animated fadeInUp">
+                    "Create your account today and unlock full access to our advanced, secure Emotion Detection platform."
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Register Section -->
+<div class="container1-user">
+  <!-- Left Side Image -->
+  <div class="image-box">
+   <img class="img-fluid" src="{% static 'main/images/register.png' %}" alt="Admin Login">
+  </div>
+
+  <!-- Right Side Form -->
+  <div class="form-box register">
+    <h2>User Register</h2>
+    <form id="userRegisterForm" method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="form-row">
+    <div class="input-box">
+      <input type="text" placeholder="Username" name="name" required />
+      <i class="fa fa-user"></i>
+    </div>
+    <div class="input-box">
+      <input type="email" placeholder="Email" name="email" required />
+      <i class="fa fa-envelope"></i>
+    </div>
+  </div>
+  
+
+ <div class="form-row">
+    <div class="input-box">
+      <input type="number" placeholder="Age" name="age" min="1" max="120" required />
+      <i class="fa fa-calendar"></i>
+    </div>
+    <div class="input-box">
+      <input type="tel" placeholder="Phone Number" name="phone" required />
+      <i class="fa fa-phone"></i>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-box">
+      <input type="text" placeholder="Address" name="address" required />
+      <i class="fa fa-home"></i>
+    </div>
+    <div class="input-box">
+      <input type="password" placeholder="Password" name="password" required />
+      <i class="fa fa-lock"></i>
+    </div>
+  </div>
+
+  <div class="upload-box">
+    <label for="photo">
+      <i class="fa fa-upload"></i> Upload Photo
+    </label>
+    <input type="file" id="photo" name="image" accept="image/*" required />
+  </div>
+
+  <button type="submit" class="btn-user">Signup</button>
+</form>
+
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

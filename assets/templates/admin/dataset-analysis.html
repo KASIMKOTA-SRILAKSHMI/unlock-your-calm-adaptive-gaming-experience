@@ -1,0 +1,78 @@
+{% extends "base-admin.html" %}
+{% load static %}
+{% block title %}Dataset Analysis{% endblock title %}
+{% block content %}
+
+<style>
+            body{
+            background-color: #f5f7ff;
+        }
+
+  .caard {
+    width: 90%;
+    height: 350px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid gray;
+  }
+  .caard h2 {
+    text-underline-offset: 4px;
+    font-weight: normal;
+    text-align: center;
+    color: gray;
+    padding: 8px;
+  }
+  .caard h2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: gray;
+    margin-top: 5px;
+  }
+  .caard p {
+    margin-top: 1rem;
+    text-align: center;
+    color: #555;
+  }
+  .btn-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+</style>
+
+
+  <!-- algorithm -->
+  <div class="container">
+    <div class="caard mt-5 mx-auto">
+      <!-- Your content goes here -->
+      <h2 class="p-4">Dataset Analysis</h2>
+   <p class="text-secondary fs-6 text-center px-4">
+This project focuses on the automated grading of <strong>Knee Osteoarthritis (OA)</strong> using advanced deep learning models applied to knee X-ray images. 
+The dataset consists of radiographic images categorized into five classes ranging from Normal to Severe, annotated by medical professionals based on visible joint degeneration.
+The primary goal is to <strong>accurately classify OA severity levels</strong> to support early diagnosis and treatment planning.
+</p>
+
+<p class="text-muted text-center px-4">
+By leveraging convolutional neural networks (CNNs) and radiological image enhancement techniques, the system aids orthopedic decision-making by providing reliable, scalable, and explainable OA grading. 
+This solution is especially beneficial for use in remote or under-resourced healthcare environments where access to specialized radiology expertise is limited.
+</p>
+
+                
+      <div class="btn-center">
+        <a href="{% url 'data_info' %}">
+          <button
+          type="button"
+          class="btn btn-primary"
+        >
+          View More
+        </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock content %}

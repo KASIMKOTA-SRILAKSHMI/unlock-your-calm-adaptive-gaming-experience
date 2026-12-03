@@ -1,0 +1,210 @@
+{% extends "base-user.html" %}
+{% load static %}
+{% block title %}User-Profile{% endblock title %}
+{% block content %}
+
+<style>
+/* Wrapper */
+.profile-wrapper {
+  display: flex;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(13, 107, 104, 0.15);
+  padding: 50px 60px;
+  max-width: 1100px;
+  margin: auto;
+  gap: 50px;
+  align-items: flex-start;
+  position: relative;
+  margin-bottom: 60px;
+  border: 2px solid #0d6b68;
+  margin-top: 70px;
+  transition: all 0.3s ease;
+}
+.profile-wrapper:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(13, 107, 104, 0.25);
+  background: linear-gradient(145deg, #ffffff, #e6f0ef);
+}
+/* Profile Image Section */
+.profile-pic-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.profile-pic-container img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #0d6b68;
+  box-shadow: 0 8px 20px rgba(13, 107, 104, 0.3);
+  transition: transform 0.4s ease;
+}
+.profile-pic-container img:hover {
+  transform: scale(1.06);
+}
+#change-pic {
+  font-size: 14px;
+  margin-top: 12px;
+  color: #0d6b68;
+  font-weight: 600;
+  display: none;
+  cursor: pointer;
+}
+/* Form Section */
+.right-profile { flex: 1; padding: 0 15px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 50px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { font-weight: 600; color: #0d6b68; margin-bottom: 8px; font-size: 15px; }
+.form-group input {
+  padding: 13px 15px;
+  font-size: 15px;
+  border: 2px solid #d3d3d3;
+  border-radius: 12px;
+  background: #f9f9f9;
+  transition: 0.3s;
+  outline: none;
+}
+.form-group input:hover, .form-group input:focus {
+  border-color: #0d6b68;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(13, 107, 104, 0.25);
+}
+/* Buttons */
+.button-group { text-align: center; margin-top: 40px; }
+#edit-btn, #save-btn {
+  background: linear-gradient(135deg, #0d6b68, #159c96);
+  color: #fff;
+  padding: 12px 35px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 16px rgba(13, 107, 104, 0.25);
+}
+#edit-btn:hover, #save-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-wrapper { flex-direction: column; padding: 35px 25px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group input { text-align: center; }
+}
+</style>
+
+<!-- Hero Section -->
+<div class="container-fluid hero-header"
+     style="background: url('{% static 'main/images/hero1.jpg' %}') center center/cover no-repeat; padding: 60px 0;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-10"><br><br>
+                <h1 class="display-4 fw-bold text-dark mb-3 mt-5">Profile</h1>
+                <p class="fs-5 fw-semibold text-dark">"View and Update your Profile"</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Card -->
+<div class="profile-wrapper">
+  <div class="right-profile w-100">
+    <form id="profile-form" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Profile Picture Upload -->
+      <div class="profile-pic-container">
+        <label id="image-label" for="image-upload">
+          {% if i.user_image %}
+            <img id="profile-pic" src="{{ i.user_image.url }}" alt="Profile Image">
+          {% else %}
+            <img id="profile-pic" src="{% static 'images/default_profile.png' %}" alt="Default Profile">
+          {% endif %}
+        </label>
+        <input type="file" id="image-upload" name="profilepic" accept="image/*" style="display: none;" disabled />
+        <p id="change-pic">Update Profile Picture</p>
+      </div>
+
+      <!-- User Fields -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Name:</label>
+          <input type="text" name="username" value="{{ i.user_name }}" disabled />          
+        </div>
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" name="email" value="{{ i.user_email }}" disabled />
+        </div>
+        <div class="form-group">
+          <label>Age:</label>
+          <input type="number" name="age" value="{{ i.user_age }}" disabled />
+        </div>
+        <div class="form-group">
+          <label>Address:</label>
+          <input type="text" name="address" value="{{ i.user_address }}" disabled />
+        </div>
+        <div class="form-group">
+          <label>Phone:</label>
+          <input type="tel" name="mobile_number" value="{{ i.user_contact }}" disabled />
+        </div>
+        <div class="form-group">
+          <label>Password:</label>
+          <input type="password" name="password" value="{{ i.user_password }}" disabled id="password" />
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button type="button" id="edit-btn">Edit</button>
+        <button type="submit" id="save-btn" style="display:none">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const editBtn = document.getElementById("edit-btn");
+const saveBtn = document.getElementById("save-btn");
+const pass = document.getElementById("password");
+const inputs = document.querySelectorAll("#profile-form input");
+const fileInput = document.getElementById("image-upload");
+const changePicText = document.getElementById("change-pic");
+const imageLabel = document.getElementById("image-label");
+
+fileInput.disabled = true;
+imageLabel.style.cursor = "not-allowed";
+
+editBtn.addEventListener("click", () => {
+  inputs.forEach((input) => { if (input.type !== "hidden") input.disabled = false; });
+  editBtn.style.display = "none";
+  saveBtn.style.display = "block";
+  pass.type = "text";
+  fileInput.disabled = false;
+  changePicText.style.display = "block";
+  imageLabel.style.cursor = "pointer";
+});
+
+imageLabel.addEventListener("click", (e) => { if (fileInput.disabled) e.preventDefault(); });
+
+// Refresh profile pic after save
+document.getElementById('profile-form').addEventListener('submit', () => {
+  const profilePic = document.getElementById('profile-pic');
+  profilePic.src = profilePic.src.split('?')[0] + '?' + new Date().getTime();
+});
+
+// Preview uploaded image before save
+fileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      document.getElementById('profile-pic').src = event.target.result;
+    }
+    reader.readAsDataURL(file);
+  }
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock content %}

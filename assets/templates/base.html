@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Emotion detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <link href="{% static 'main/images/favicon.ico' %}" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="{% static 'main/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+    <link href="{% static 'main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <link href="{% static 'main/css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center">
+    <i class="bi bi-emoji-smile me-2" style="color:#0d6b68;"></i>
+    <h4 class="fw-bold m-0" style="color:#0d6b68;">Unlock your calm: Adaptive Gaming Experience</h4>
+</a>
+
+                <button type="button" class="navbar-toggler ms-auto me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto">
+                        <a href="{% url 'index' %}" 
+   class="nav-item nav-link {% if request.path == '/' %}active{% endif %}">
+   Home
+</a>
+
+<a href="{% url 'about' %}"
+   class="nav-item nav-link {% if request.path == '/about/' %}active{% endif %}">
+   About
+</a>
+
+<a href="{% url 'contact' %}"
+   class="nav-item nav-link {% if request.path == '/contact' %}active{% endif %}">
+   Contact
+</a>
+
+<a href="{% url 'signup' %}"
+   class="nav-item nav-link {% if request.path == '/signup' %}active{% endif %}">
+   Signup
+</a>
+
+<a href="{% url 'login' %}"
+   class="nav-item nav-link {% if request.path == '/login' %}active{% endif %}">
+   Login
+</a>
+
+                       
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    {% block content %}
+    {% endblock %}
+
+    {% block footer %}
+   <!-- Footer Start -->
+
+
+            <!-- Quick Links -->
+  <div class="container-fluid text-light py-5" style="background: #0d6b68;">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <h4 class="fw-bold mb-3" style="color:#e6f0ef;">
+                    Unlock your calm:<span style="color:#fff;"> Adaptive Gaming Experience</span>
+                </h4>
+                <p style="color:#e6f0ef;">
+                    Detect emotions with accuracy and intelligence. Explore insights that matter for human connection.
+                </p>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-4" style="color:#e6f0ef;">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a class="text-light text-decoration-none d-block mb-2" href="{% url 'index' %}">
+                        <i class="bi bi-chevron-right me-2"></i> Home</a></li>
+                    <li><a class="text-light text-decoration-none d-block mb-2" href="{% url 'about' %}">
+                        <i class="bi bi-chevron-right me-2"></i> About</a></li>
+                    <li><a class="text-light text-decoration-none d-block mb-2" href="{% url 'contact' %}">
+                        <i class="bi bi-chevron-right me-2"></i> Contact</a></li>
+                    <li><a class="text-light text-decoration-none d-block mb-2" href="{% url 'login' %}">
+                        <i class="bi bi-chevron-right me-2"></i> Login</a></li>
+                    <li><a class="text-light text-decoration-none d-block" href="{% url 'signup' %}">
+                        <i class="bi bi-chevron-right me-2"></i> Signup</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <h5 class="mb-4" style="color:#e6f0ef;">Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>2nd Floor, Siris Rd, Near L.B Nagar Metro, Pillar No A1662, Snehapuri Colony, Hyderabad</li>
+                    <li class="mb-2"><i class="bi bi-telephone me-2"></i>+91 8555 8879 86</li>
+                    <li class="mb-2"><i class="bi bi-telephone me-2"></i>+91 9912 2210 87</li>
+                    <li class="mb-2"><i class="bi bi-envelope me-2"></i>info@codebook.in</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid text-center py-3" style="background:#084f48;">
+    <small style="color:#e6f0ef;">© Codebook. All Rights Reserved.</small>
+</div>
+
+
+    {% endblock %}
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'main/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'main/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'main/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'main/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+
+    <script src="{% static 'main/js/main.js' %}"></script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+          {% for message in messages %}
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+              <script>swal({ title: "Success!", text: "{{ message }}", icon: "success", button: "OK" });</script>
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+              <script>swal({ title: "Warning!", text: "{{ message }}", icon: "warning", button: "OK" });</script>
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+              <script>swal({ title: "Info!", text: "{{ message }}", icon: "info", button: "OK" });</script>
+            {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+              <script>swal({ title: "Error!", text: "{{ message }}", icon: "error", button: "OK" });</script>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+</body>
+
+</html>

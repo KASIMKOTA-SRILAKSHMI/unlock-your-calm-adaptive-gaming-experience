@@ -1,0 +1,107 @@
+{% extends "base-admin.html" %}
+{% load static %}
+{% block title %}Sentiment Analysis Graph{% endblock title %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f5f7ff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .chart-container {
+        border-radius: 15px;
+        height: 400px;
+        width: 700px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 30px auto;
+        background-color: #ffffff;
+        padding: 20px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+            <h3 class="fw-bold mb-3 mt-5" style="color:#0d6b68;">Sentiment Analysis Graph</h3>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="comparisonChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const ctx = document.getElementById("comparisonChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["Very Positive", "Positive", "Neutral", "Negative", "Very Negative"],
+            datasets: [{
+                label: "Feedback Count",
+                data: [{{vp}}, {{p}}, {{ne}}, {{neg}}, {{vn}}],
+                backgroundColor: [
+                    "#0d6b68",  // Dark Teal
+                    "#20c997",  // Teal
+                    "#ffc107",  // Yellow
+                    "#fd7e14",  // Orange
+                    "#dc3545"   // Red
+                ],
+                borderColor: [
+                    "#0b5e5b",
+                    "#198754",
+                    "#e6b800",
+                    "#e65c00",
+                    "#b02a37"
+                ],
+                borderWidth: 1,
+                borderRadius: 8,  // Rounded bars
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Feedback Count",
+                        color: "#0d6b68",
+                        font: { size: 14, weight: '600' }
+                    },
+                    ticks: { color: "#0d6b68" },
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: "Sentiment",
+                        color: "#0d6b68",
+                        font: { size: 14, weight: '600' }
+                    },
+                    ticks: { color: "#0d6b68" },
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: "#0d6b68", font: { weight: '600' } },
+                },
+                tooltip: {
+                    backgroundColor: "#0d6b68",
+                    titleColor: "#fff",
+                    bodyColor: "#fff"
+                }
+            }
+        }
+    });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock content %}

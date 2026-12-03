@@ -1,0 +1,93 @@
+{% extends "base-admin.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+
+<style>
+  :root {
+    --primary-dark: #0d6b68;
+    --primary-light: #e6f0ef;
+    --text-dark: #253238;
+    --text-white: #ffffff;
+  }
+
+  .page-content {
+    background: var(--primary-light);
+    padding: 20px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  .dashboard-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h4.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Card Style */
+  .card-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+  }
+
+  .card-box h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  /* Image Styling */
+  .plot-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Info Message */
+  .info-box {
+    background: #d9f0ef;
+    color: var(--text-dark);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+</style>
+
+<div class="page-content fade-in-up">
+  <div class="dashboard-container">
+    <h4 class="page-title">{{ title }}</h4>
+
+    {% if img %}
+      <div class="card-box">
+       
+        <img src="{{ img }}" alt="Emotion vs Rumination Score" class="plot-img">
+      </div>
+    {% else %}
+      <div class="info-box">
+        No plot data available to display.
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock content %}
