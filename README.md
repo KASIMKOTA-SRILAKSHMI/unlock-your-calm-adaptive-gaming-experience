@@ -66,13 +66,6 @@ The primary emotion detection system uses a Bidirectional Long Short-Term Memory
 
 It classifies user-entered text into six emotion categories.
 
-**2. Random Forest-Based Text Classification**
-
-The project also includes a separate text-classification implementation using:
-- Random Forest
-- Scikit-learn
-- Text Vectorization
-
 ### Emotion Categories
 
 | Class | Emotion |
